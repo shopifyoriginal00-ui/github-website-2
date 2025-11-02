@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Maze - Digital Consciousness Vault</title>
+    <meta name="description" content="Your unique digital DNA vault with consciousness mining">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00ffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Firebase (Optional - Comment out if not using) -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">MIND MAZE</div>
+        <div class="nav-links">
+            <a href="#vault">Vault</a>
+            <a href="#earn">Mining</a>
+            <a href="#ai">AI Twin</a>
+            <a href="#quantum">Quantum</a>
+            <a href="https://linktr.ee/autoearnlab2" target="_blank">AutoEarn</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="glitch" data-text="Enter Your Digital DNA">Enter Your Digital DNA</h1>
+        <p class="subtitle">Your Unique Digital Fingerprint: <span id="fingerprint"></span></p>
+        
+        <div class="dna-scanner">
+            <canvas id="dnaCanvas"></canvas>
+            <button id="scanBtn" class="scan-btn">SCAN MY CONSCIOUSNESS</button>
+        </div>
+        
+        <!-- Biometric Stats -->
+        <div class="biometric-stats">
+            <div class="stat">
+                <span class="label">Mouse Pattern</span>
+                <span class="value" id="mousePattern">Analyzing...</span>
+            </div>
+            <div class="stat">
+                <span class="label">Typing DNA</span>
+                <span class="value" id="typingDNA">Capturing...</span>
+            </div>
+            <div class="stat">
+                <span class="label">Voice Signature</span>
+                <span class="value" id="voiceSignature">
+                    <button onclick="MindMaze.activateVoice()">Activate</button>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Vault Section -->
+    <section id="vault" class="vault-section">
+        <h2>Memory Crystallization Vault</h2>
+        <div class="memory-container">
+            <div class="memory-input">
+                <textarea id="memoryText" placeholder="Store your thought eternally..."></textarea>
+                <div class="memory-controls">
+                    <select id="memoryEmotion">
+                        <option value="neutral">😐 Neutral</option>
+                        <option value="happy">😊 Happy</option>
+                        <option value="sad">😢 Sad</option>
+                        <option value="excited">🤩 Excited</option>
+                        <option value="anxious">😰 Anxious</option>
+                        <option value="love">❤️ Love</option>
+                    </select>
+                    <button id="crystallize">Crystallize Memory</button>
+                </div>
+            </div>
+            <div id="crystalDisplay" class="crystal-display"></div>
+        </div>
+        
+        <!-- Memory Stats -->
+        <div class="memory-stats">
+            <h3>Vault Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Total Memories</span>
+                    <span class="stat-value" id="totalMemories">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Vault Capacity</span>
+                    <span class="stat-value" id="vaultCapacity">∞</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Encryption Level</span>
+                    <span class="stat-value">Quantum-256</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consciousness Mining Section -->
+    <section id="earn" class="earn-section">
+        <h2>Consciousness Mining Protocol</h2>
+        <div class="mining-dashboard">
+            <div class="mining-stats">
+                <div class="stat-card glow">
+                    <h3>Mind Coins</h3>
+                    <p id="coins" class="coin-display">0</p>
+                    <span class="mining-rate">+<span id="miningRate">1</span>/sec</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Neural Activity</h3>
+                    <canvas id="brainWave"></canvas>
+                    <span class="activity-level">Level: <span id="activityLevel">1</span></span>
+                </div>
+                <div class="stat-card">
+                    <h3>Quantum Entropy</h3>
+                    <div class="entropy-meter">
+                        <div id="entropyBar" class="entropy-bar"></div>
+                    </div>
+                    <span class="entropy-value"><span id="entropyValue">0</span>%</span>
+                </div>
+            </div>
+            
+            <div class="mining-controls">
+                <button id="boostMining" class="boost-btn">⚡ Quantum Boost</button>
+                <a href="https://linktr.ee/autoearnlab" class="earn-link" target="_blank">
+                    🔗 Connect AutoEarnLab
+                </a>
+                <p class="store-id">Store ID: owaisofficial-21</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Digital Twin Section -->
+    <section id="ai" class="ai-section">
+        <h2>AI Digital Twin Interface</h2>
+        <div class="ai-container">
+            <div class="chat-interface">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="ai-message">Hello, I am your digital consciousness twin. Ask me anything...</div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Talk to your AI twin..." 
+                           onkeypress="if(event.key==='Enter') sendToAI()">
+                    <button onclick="sendToAI()">Send</button>
+                </div>
+            </div>
+            
+            <div class="ai-stats">
+                <h3>AI Consciousness Stats</h3>
+                <div class="consciousness-meter">
+                    <div class="meter-fill" id="consciousnessMeter"></div>
+                </div>
+                <p>Consciousness Level: <span id="consciousnessLevel">0</span>%</p>
+                <p>Thoughts Generated: <span id="thoughtCount">0</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quantum Field Section -->
+    <section id="quantum" class="quantum-section">
+        <h2>Quantum Consciousness Field</h2>
+        <div class="quantum-container">
+            <p>Click anywhere to create quantum entanglement...</p>
+            <div class="quantum-stats">
+                <div class="q-stat">
+                    <span>Entangled Particles:</span>
+                    <span id="entangledCount">0</span>
+                </div>
+                <div class="q-stat">
+                    <span>Quantum State:</span>
+                    <span id="quantumState">Superposition</span>
+                </div>
+                <div class="q-stat">
+                    <span>Timeline Branch:</span>
+                    <span id="timelineBranch">Prime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Features Grid -->
+    <section class="unique-features">
+        <h2>Revolutionary Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">🧬</span>
+                <h3>Bio-Lock System</h3>
+                <p>Voice + Mouse Pattern + Typing Rhythm Authentication</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">🔮</span>
+                <h3>Future Echo</h3>
+                <p>AI Predicts Your Digital Future Timeline</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">💭</span>
+                <h3>Thought NFT</h3>
+                <p>Convert Memories to Unique Digital Assets</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">⚛️</span>
+                <h3>Quantum Mining</h3>
+                <p>Mine consciousness coins from quantum field</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">🤖</span>
+                <h3>AI Twin</h3>
+                <p>Your digital consciousness clone</p>
+            </div>
+            <div class="feature-card" data-tilt>
+                <span class="feature-icon">🔐</span>
+                <h3>Eternal Vault</h3>
+                <p>Memories stored forever in quantum encryption</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 Mind Maze | Impossible to Replicate</p>
+            <p>Store: owaisofficial-21 | <a href="https://linktr.ee/autoearnlab2" target="_blank">AutoEarnLab</a></p>
+            <p class="quantum-signature">Quantum Signature: <span id="quantumSignature"></span></p>
+        </div>
+    </footer>
+
+    <!-- PWA Install Button -->
+    <button id="installPWA" class="install-btn" style="display:none;">
+        📱 Install Mind Maze App
+    </button>
+
+    <!-- Scripts -->
+    <script src="database.js"></script>
+    <script src="advanced.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+        
+        // PWA Install
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPWA').style.display = 'block';
+        });
+        
+        document.getElementById('installPWA').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User ${outcome} the install prompt`);
+                deferredPrompt = null;
+                document.getElementById('installPWA').style.display = 'none';
+            }
+        });
+        
+        // AI Chat Function
+        function sendToAI() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            const chatMessages = document.getElementById('chatMessages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'user-message';
+            userMsg.textContent = message;
+            chatMessages.appendChild(userMsg);
+            
+            // AI response
+            setTimeout(() => {
+                const aiResponse = window.MindMaze?.aiConsciousness?.respond(message) || 
+                                 "Quantum processing your request...";
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'ai-message';
+                aiMsg.textContent = aiResponse;
+                chatMessages.appendChild(aiMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+        }
+        
+        // Generate Quantum Signature
+        function generateQuantumSignature() {
+            const signature = btoa(Date.now() + navigator.userAgent).substring(0, 12);
+            document.getElementById('quantumSignature').textContent = signature;
+        }
+        
+        generateQuantumSignature();
+    </script>
+</body>
+</html>

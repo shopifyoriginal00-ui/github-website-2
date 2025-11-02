@@ -1,0 +1,100 @@
+<!-- Add these sections to your existing HTML -->
+
+<!-- AI Features Section -->
+<section class="ai-section">
+    <h2 class="holographic">AI Consciousness Features</h2>
+    
+    <!-- Digital Twin Chat -->
+    <div class="digital-twin-container glass-card">
+        <h3>Talk to Your Digital Twin</h3>
+        <div id="chatContainer">
+            <div id="chatMessages"></div>
+            <input type="text" id="chatInput" placeholder="Ask your digital twin...">
+            <button onclick="sendToTwin()">Send</button>
+        </div>
+    </div>
+    
+    <!-- Future Prediction -->
+    <div class="prediction-container glass-card">
+        <h3>Your Future Echo</h3>
+        <div id="futureTimeline"></div>
+        <button onclick="generateFuture()" class="cyber-button">Predict My Future</button>
+    </div>
+    
+    <!-- Memory Art Gallery -->
+    <div class="art-gallery glass-card">
+        <h3>Memory Art Gallery</h3>
+        <div id="artGrid"></div>
+        <button onclick="generateArt()" class="cyber-button">Generate Memory Art</button>
+    </div>
+</section>
+
+<!-- Voice Pattern Capture -->
+<section class="voice-section">
+    <h2 class="neon-text">Voice DNA Capture</h2>
+    <div class="voice-visualizer">
+        <canvas id="voiceWave"></canvas>
+        <button id="recordVoice" class="cyber-button">
+            <span class="record-icon">🎤</span> Record Voice Pattern
+        </button>
+        <div id="voicePattern"></div>
+    </div>
+</section>
+
+<!-- Quantum Features -->
+<section class="quantum-section">
+    <div class="quantum-container">
+        <h2>Quantum Consciousness Field</h2>
+        <div id="quantumField" class="quantum-field">
+            <!-- Quantum particles will be generated here -->
+        </div>
+        <div class="quantum-stats">
+            <div class="stat">
+                <h4>Quantum Entropy</h4>
+                <span id="entropy">0.00000</span>
+            </div>
+            <div class="stat">
+                <h4>Consciousness Level</h4>
+                <span id="consciousness">0</span>%
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Matrix Rain Background -->
+<div class="matrix-rain" id="matrixRain"></div>
+
+<!-- Add PWA install button -->
+<button id="installPWA" class="cyber-button" style="display:none;">
+    Install Mind Maze App
+</button>
+
+<!-- Add before closing body tag -->
+<script src="database.js"></script>
+<script src="ai-features.js"></script>
+<script src="quantum.js"></script>
+<script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service Worker registered'))
+            .catch(err => console.log('Service Worker registration failed'));
+    }
+    
+    // PWA Install
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('installPWA').style.display = 'block';
+    });
+    
+    document.getElementById('installPWA').addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`User ${outcome} the install prompt`);
+            deferredPrompt = null;
+        }
+    });
+</script>
